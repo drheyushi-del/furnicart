@@ -1,0 +1,6 @@
+{
+  "name": "FurniCart",
+  "description": "Newly opened solid timber furniture storefront featuring chairs, beds, tables, sofas, and storage crafted in your choice of tree species.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

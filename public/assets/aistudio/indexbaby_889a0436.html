@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurniCart — Scroll-Scrubbed 3D Exploded Joinery · Philippine Hardwood</title>
+
+  <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    (function () {
+      const tailwindCustomConfig = {
+        theme: {
+          extend: {
+            colors: {
+              obsidian: '#f3ecda',
+              charcoal: '#272928',
+              cream: '#272928',
+              ember: '#3d634d',
+              'ember-glow': '#2f4f3d',
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            transitionTimingFunction: {
+              atelier: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            }
+          }
+        }
+      };
+
+      if (window.tailwind) {
+        window.tailwind.config = tailwindCustomConfig;
+      } else {
+        window.addEventListener('DOMContentLoaded', function () {
+          if (window.tailwind) {
+            window.tailwind.config = tailwindCustomConfig;
+          }
+        });
+      }
+    })();
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Exact Swatch Palette Tokens: Muted Forest Green (#3d634d), Warm Ivory (#f3ecda), Charcoal Black (#272928) */
+    .bg-obsidian { background-color: #f3ecda; }
+    .bg-obsidian\/60 { background-color: rgba(243, 236, 218, 0.72); }
+    .bg-obsidian\/75 { background-color: rgba(39, 41, 40, 0.55); }
+    .bg-obsidian\/80 { background-color: rgba(235, 226, 204, 0.85); }
+    .bg-obsidian\/85 { background-color: rgba(243, 236, 218, 0.92); }
+    .bg-obsidian\/90 { background-color: rgba(232, 223, 200, 0.92); }
+    .bg-charcoal { background-color: #272928; }
+    .bg-charcoal\/70 { background-color: rgba(236, 228, 207, 0.82); }
+    .bg-charcoal\/95 { background-color: rgba(39, 41, 40, 0.95); }
+    .bg-cream { background-color: #272928; }
+    .bg-cream\/5 { background-color: rgba(39, 41, 40, 0.05); }
+    .bg-cream\/10 { background-color: rgba(39, 41, 40, 0.09); }
+    .bg-cream\/12 { background-color: rgba(39, 41, 40, 0.12); }
+    .bg-cream\/15 { background-color: rgba(39, 41, 40, 0.15); }
+    .bg-cream\/20 { background-color: rgba(39, 41, 40, 0.20); }
+    .bg-ember { background-color: #3d634d; }
+    .bg-ember\/15 { background-color: rgba(61, 99, 77, 0.14); }
+    .hover\:bg-ember:hover { background-color: #3d634d; }
+    .hover\:bg-ember-glow:hover { background-color: #2f4f3d; }
+
+    /* High-contrast text overrides so buttons with bg-ember or bg-charcoal retain Warm Ivory text */
+    .bg-ember,
+    .bg-charcoal\/95,
+    .hover\:bg-ember:hover {
+      color: #f3ecda !important;
+    }
+
+    .text-obsidian { color: #f3ecda; }
+    .text-cream { color: #272928; }
+    .text-cream\/40 { color: rgba(39, 41, 40, 0.45); }
+    .text-cream\/45 { color: rgba(39, 41, 40, 0.52); }
+    .text-cream\/50 { color: rgba(39, 41, 40, 0.58); }
+    .text-cream\/55 { color: rgba(39, 41, 40, 0.62); }
+    .text-cream\/60 { color: rgba(39, 41, 40, 0.68); }
+    .text-cream\/65 { color: rgba(39, 41, 40, 0.72); }
+    .text-cream\/70 { color: rgba(39, 41, 40, 0.78); }
+    .text-cream\/75 { color: rgba(39, 41, 40, 0.82); }
+    .text-cream\/80 { color: rgba(39, 41, 40, 0.86); }
+    .text-cream\/85 { color: rgba(39, 41, 40, 0.90); }
+    .text-cream\/90 { color: rgba(39, 41, 40, 0.94); }
+    .text-ember { color: #3d634d; }
+    .hover\:text-cream:hover { color: #f3ecda; }
+    .hover\:text-ember:hover { color: #3d634d; }
+
+    .border-cream\/5 { border-color: rgba(39, 41, 40, 0.08); }
+    .border-cream\/10 { border-color: rgba(39, 41, 40, 0.14); }
+    .border-cream\/15 { border-color: rgba(39, 41, 40, 0.18); }
+    .border-cream\/25 { border-color: rgba(39, 41, 40, 0.28); }
+    .border-cream\/40 { border-color: rgba(39, 41, 40, 0.42); }
+    .border-ember { border-color: #3d634d; }
+    .border-ember\/40 { border-color: rgba(61, 99, 77, 0.45); }
+    .border-ember\/50 { border-color: rgba(61, 99, 77, 0.55); }
+    .border-ember\/60 { border-color: rgba(61, 99, 77, 0.65); }
+    .border-l-ember { border-left-color: #3d634d; }
+    .border-r-ember { border-right-color: #3d634d; }
+    .hover\:border-ember:hover { border-color: #3d634d; }
+
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-sans { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .ease-atelier { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+    body {
+      background-color: #f3ecda;
+      color: #272928;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Warm Ivory Frosted Architectural Glass Panels */
+    .glass-nav {
+      background: rgba(243, 236, 218, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(39, 41, 40, 0.14);
+      box-shadow: 0 18px 42px rgba(39, 41, 40, 0.09);
+    }
+
+    .glass-hud {
+      background: rgba(243, 236, 218, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(39, 41, 40, 0.15);
+      box-shadow: 0 20px 50px rgba(39, 41, 40, 0.11);
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(248, 243, 231, 0.96) 0%, rgba(235, 227, 206, 0.94) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(39, 41, 40, 0.13);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+      transform-style: preserve-3d;
+    }
+
+    .glass-card:hover {
+      border-color: #3d634d;
+      box-shadow: 0 24px 55px -12px rgba(39, 41, 40, 0.18), 0 0 28px rgba(61, 99, 77, 0.14);
+    }
+
+    /* Milestone Callout Transitions */
+    .milestone-callout {
+      opacity: 0;
+      transform: translateY(22px);
+      pointer-events: none;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .milestone-callout.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Scroll Reveal Choreography */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Range Slider Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(39, 41, 40, 0.16);
+      height: 4px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #3d634d;
+      border: 2px solid #f3ecda;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f3ecda;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(39, 41, 40, 0.24);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3d634d;
+    }
+  </style>
+</head>
+<body class="selection:bg-ember selection:text-cream">
+
+  <!-- Toast Feedback Banner -->
+  <div id="atelier-toast" class="fixed top-24 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-500 ease-atelier">
+    <div class="glass-hud px-4 py-3 rounded-2xl flex items-center gap-3 border-ember/40">
+      <span class="w-2 h-2 rounded-full bg-ember animate-pulse"></span>
+      <span id="toast-message" class="text-xs font-medium tracking-wide text-cream">Timber Spec Synchronized</span>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Custom Frame Sequence Drop/Load -->
+  <input id="custom-frames-input" type="file" accept="image/*" multiple webkitdirectory directory class="hidden" />
+
+  <!-- Floating Frosted-Glass Top Navigation -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-8 pt-4 sm:pt-5 pointer-events-none">
+    <nav class="max-w-7xl mx-auto glass-nav rounded-full px-4 sm:px-6 py-3 flex items-center justify-between pointer-events-auto">
+      <!-- Brand Wordmark -->
+      <a href="#scrub-stage" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded-full bg-ember/15 border border-ember/50 flex items-center justify-center group-hover:bg-ember transition-colors duration-300">
+          <svg class="w-4 h-4 text-ember group-hover:text-cream transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 19V7a2 2 0 012-2h10a2 2 0 012 2v12M5 13h14M8 19v-6m8 6v-6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-cream">FurniCart</span>
+          <span class="hidden md:inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-ember">Exploded Joinery</span>
+        </div>
+      </a>
+
+      <!-- Center Section Links -->
+      <div class="hidden md:flex items-center gap-8 text-xs font-medium tracking-wider uppercase text-cream/70">
+        <a href="#scrub-stage" class="hover:text-cream transition-colors">3D Scrub Stage</a>
+        <a href="#collection" class="hover:text-cream transition-colors">Collection</a>
+        <a href="#craftsmanship" class="hover:text-cream transition-colors">Craftsmanship</a>
+      </div>
+
+      <!-- Right Actions: Active Species Pill + Frame Loader + Cart Drawer Trigger -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button id="load-frames-btn" type="button" class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream/5 hover:bg-cream/12 border border-cream/10 text-[11px] font-mono text-cream/80 transition-all" title="Load custom ./frames/ sequence folder">
+          <span class="text-ember">⊞</span>
+          <span id="frame-source-badge">Procedural 180f</span>
+        </button>
+
+        <a href="#collection" id="nav-species-pill" class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream/5 hover:bg-cream/10 border border-cream/10 text-xs text-cream/85 transition-all">
+          <span id="nav-species-dot" class="w-2 h-2 rounded-full" style="background-color: #9E3B24;"></span>
+          <span class="font-mono text-[11px] uppercase tracking-wider" id="nav-species-label">Narra</span>
+        </a>
+
+        <button id="cart-open-btn" type="button" class="relative flex items-center gap-2.5 px-4 py-2 rounded-full bg-ember hover:bg-ember-glow text-cream text-xs font-semibold tracking-wide transition-all duration-300 shadow-lg shadow-ember/25 active:scale-95">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 7h12l1 12H5L6 7z" stroke-linejoin="round"/>
+            <path d="M9 7V5a3 3 0 016 0v2" stroke-linecap="round"/>
+          </svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cart-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-obsidian text-cream font-mono text-[11px] flex items-center justify-center">2</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================================
+       SECTION 1: 400VH APPLE-STYLE SCROLL-SCRUBBED 180-FRAME CANVAS STAGE
+       ========================================================================= -->
+  <section id="scrub-stage" class="relative h-[400vh] w-full bg-obsidian">
+    <!-- Sticky 100vh Viewport Container -->
+    <div id="sticky-viewport" class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+
+      <!-- High-DPI HTML5 Canvas Image-Sequence Scrubber -->
+      <canvas id="scrub-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+      <!-- Subtle Radial Warm Ivory Studio Vignette -->
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 60% 50%, rgba(61, 99, 77, 0.08) 0%, rgba(243, 236, 218, 0.25) 60%, rgba(232, 223, 200, 0.78) 100%);"></div>
+
+      <!-- Top-Right Frame & Scrub Telemetry HUD -->
+      <div class="hidden sm:flex fixed top-24 right-8 z-20 glass-hud rounded-2xl px-4 py-2.5 items-center gap-4 font-mono text-[11px]">
+        <div>
+          <span class="text-cream/40 block text-[9px] uppercase tracking-widest">Frame Index</span>
+          <span id="hud-frame-counter" class="text-cream font-medium">001 / 180</span>
+        </div>
+        <div class="h-6 w-px bg-cream/10"></div>
+        <div>
+          <span class="text-cream/40 block text-[9px] uppercase tracking-widest">Expansion</span>
+          <span id="hud-expansion-pct" class="text-ember font-medium">0.0%</span>
+        </div>
+        <div class="h-6 w-px bg-cream/10"></div>
+        <div>
+          <span class="text-cream/40 block text-[9px] uppercase tracking-widest">Specimen</span>
+          <span id="hud-specimen-name" class="text-cream/90">SIARGAO LOUNGE</span>
+        </div>
+      </div>
+
+      <!-- Left Vertical Scroll Progress Rail -->
+      <div class="hidden md:flex fixed left-8 top-1/2 -translate-y-1/2 z-20 flex-col items-center gap-3">
+        <span class="font-mono text-[10px] text-cream/45 tracking-widest">00</span>
+        <div class="w-[2px] h-40 bg-cream/10 rounded-full overflow-hidden relative">
+          <div id="scroll-rail-fill" class="w-full bg-ember rounded-full transition-all duration-75" style="height: 2%;"></div>
+        </div>
+        <span class="font-mono text-[10px] text-ember tracking-widest">180</span>
+      </div>
+
+      <!-- MILESTONE CALLOUT 1 (0% – 22%): Hero Title & Scroll Cue -->
+      <div id="callout-0" class="milestone-callout is-active relative z-20 max-w-7xl w-full mx-auto px-6 sm:px-14">
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-hud mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-ember animate-pulse"></span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-cream/85">
+              Caraga Architectural Series · 01
+            </span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-7xl lg:text-[82px] font-medium leading-[0.94] tracking-tight text-cream">
+            Siargao Cantilever.
+            <span class="block italic font-normal text-ember mt-1">Dissected in 3D.</span>
+          </h1>
+
+          <p class="mt-5 text-sm sm:text-base text-cream/70 max-w-md leading-relaxed font-light">
+            Scroll downward to scrub through 180 precision frames—revealing hand-mortised Mindanaon hardwood joinery, woven solihiya cane, and turned brass hardware.
+          </p>
+
+          <div class="mt-7 inline-flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-cream/75">
+            <span class="w-7 h-7 rounded-full border border-ember/60 flex items-center justify-center text-ember animate-bounce">↓</span>
+            <span>Scroll to Explode Architecture</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MILESTONE CALLOUT 2 (24% – 52%): Solid Mindanaon Narra Frame & Joinery -->
+      <div id="callout-1" class="milestone-callout absolute inset-x-0 z-20 max-w-7xl mx-auto px-6 sm:px-14 flex justify-start">
+        <div class="glass-hud rounded-3xl p-6 sm:p-8 max-w-md border-l-2 border-l-ember">
+          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-ember mb-2">
+            <span>Stage 02 · Structural Chassis</span>
+            <span>Frame 050</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-cream leading-tight">
+            Solid Mindanaon Hardwood &amp; Mortise Joinery
+          </h2>
+          <p class="mt-3 text-xs sm:text-sm text-cream/70 leading-relaxed">
+            Kiln-dried to 8% moisture equilibrium in Butuan City. Five-axis CNC-milled haunched tenons interlock at 0.05mm tolerance without exposed steel screws.
+          </p>
+          <div class="mt-4 pt-4 border-t border-cream/10 grid grid-cols-2 gap-3 font-mono text-[11px]">
+            <div>
+              <span class="text-cream/40 block text-[9px] uppercase">Density Rating</span>
+              <span class="text-cream">740 kg/m³ Janka</span>
+            </div>
+            <div>
+              <span class="text-cream/40 block text-[9px] uppercase">Timber Finish</span>
+              <span id="callout-wood-finish" class="text-ember">Hand-Rubbed Tung Oil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MILESTONE CALLOUT 3 (54% – 82%): Hand-Woven Solihiya & Brass Hardware -->
+      <div id="callout-2" class="milestone-callout absolute inset-x-0 z-20 max-w-7xl mx-auto px-6 sm:px-14 flex justify-end">
+        <div class="glass-hud rounded-3xl p-6 sm:p-8 max-w-md border-r-2 border-r-ember text-left">
+          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-ember mb-2">
+            <span>Stage 03 · Tactile Core</span>
+            <span>Frame 105</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-cream leading-tight">
+            Hand-Woven Solihiya &amp; Turned Brass Pins
+          </h2>
+          <p class="mt-3 text-xs sm:text-sm text-cream/70 leading-relaxed">
+            Sun-cured Palawan rattan lattice tensioned inside a steam-bent backrest frame, anchored by solid brushed brass dowels and full-grain saddle leather cushions.
+          </p>
+          <div class="mt-4 pt-4 border-t border-cream/10 grid grid-cols-2 gap-3 font-mono text-[11px]">
+            <div>
+              <span class="text-cream/40 block text-[9px] uppercase">Weave Pattern</span>
+              <span class="text-cream">Octagonal Solihiya</span>
+            </div>
+            <div>
+              <span class="text-cream/40 block text-[9px] uppercase">Hardware Alloy</span>
+              <span class="text-ember">C36000 Brushed Brass</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MILESTONE CALLOUT 4 (84% – 100%): Full Exploded Architecture + Spec Telemetry -->
+      <div id="callout-3" class="milestone-callout absolute inset-x-0 bottom-24 sm:bottom-28 z-20 max-w-7xl mx-auto px-6 sm:px-14 flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
+        <div class="glass-hud rounded-3xl p-6 sm:p-7 max-w-lg border border-ember/40">
+          <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ember mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-ember"></span>
+            <span>Stage 04 · Full Exploded Architecture (100%)</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-cream">
+            14 Precision Sub-Assemblies. Zero Compromise.
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-cream/70">
+            Every component is individually numbered, hand-sanded to 600-grit, and serviceable for generations.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <a href="#collection" class="px-5 py-2.5 rounded-full bg-ember hover:bg-ember-glow text-cream text-xs font-semibold tracking-wide transition-all shadow-lg shadow-ember/25">
+              Configure &amp; Shop Collection ↓
+            </a>
+            <button id="scroll-top-replay-btn" type="button" class="px-4 py-2.5 rounded-full bg-cream/10 hover:bg-cream/20 text-cream text-xs font-mono transition-all">
+              ↺ Reassemble (0%)
+            </button>
+          </div>
+        </div>
+
+        <!-- Exploded Spec Telemetry Card -->
+        <div class="glass-hud rounded-2xl p-4 font-mono text-[11px] grid grid-cols-3 gap-4 shrink-0">
+          <div>
+            <span class="text-cream/40 block text-[9px] uppercase">Parts</span>
+            <span class="text-cream font-semibold">14 Modules</span>
+          </div>
+          <div>
+            <span class="text-cream/40 block text-[9px] uppercase">Dimensions</span>
+            <span class="text-cream font-semibold">82×76×74cm</span>
+          </div>
+          <div>
+            <span class="text-cream/40 block text-[9px] uppercase">Base Price</span>
+            <span class="text-ember font-semibold">₱48,500</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Interactive Wood-Species Switcher & Frame Drop Bar -->
+      <div class="absolute bottom-5 inset-x-0 z-30 max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2.5 pointer-events-none">
+        <!-- Live Wood-Species Switcher (Updates Canvas Timber Color Live) -->
+        <div class="glass-hud rounded-full p-1.5 flex flex-wrap items-center gap-1 pointer-events-auto">
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-cream/50 px-3">Timber</span>
+          <button type="button" data-species="Narra" class="species-hud-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-ember text-cream shadow-md shadow-ember/25">
+            <span class="w-2 h-2 rounded-full border border-cream/40" style="background:#9E3B24;"></span>
+            Narra
+          </button>
+          <button type="button" data-species="Kamagong" class="species-hud-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-cream/75 hover:text-cream hover:bg-cream/10 transition-all">
+            <span class="w-2 h-2 rounded-full border border-cream/40" style="background:#261C1A;"></span>
+            Kamagong
+          </button>
+          <button type="button" data-species="Acacia" class="species-hud-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-cream/75 hover:text-cream hover:bg-cream/10 transition-all">
+            <span class="w-2 h-2 rounded-full border border-cream/40" style="background:#B87A3D;"></span>
+            Acacia
+          </button>
+          <button type="button" data-species="Molave" class="species-hud-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-cream/75 hover:text-cream hover:bg-cream/10 transition-all">
+            <span class="w-2 h-2 rounded-full border border-cream/40" style="background:#7A5C43;"></span>
+            Molave
+          </button>
+        </div>
+
+        <!-- Custom Frame Folder Drop / Trigger -->
+        <div class="glass-hud rounded-full p-1.5 flex items-center gap-1.5 pointer-events-auto">
+          <button id="mobile-load-frames-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-cream/5 hover:bg-cream/15 text-[11px] font-mono text-cream/85 transition-all flex items-center gap-1.5">
+            <span class="text-ember">↑</span>
+            <span>Drop / Load ./frames/</span>
+          </button>
+          <a href="#collection" class="px-4 py-1.5 rounded-full bg-cream text-obsidian hover:bg-ember hover:text-cream text-xs font-semibold transition-all">
+            Shop ↓
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: COLLECTION STOREFRONT CATALOG
+       ========================================================================= -->
+  <main class="relative z-20 bg-obsidian border-t border-cream/10">
+    <section id="collection" class="max-w-7xl mx-auto px-4 sm:px-8 pt-24 pb-24">
+      <div class="rounded-3xl bg-charcoal/70 border border-cream/10 p-6 sm:p-10 lg:p-12 shadow-2xl">
+
+        <!-- Section Header + Filter Controls -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-cream/10 reveal-up">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-ember">Curated Editions · 2026</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-medium text-cream mt-2">
+              Architectural Hardwood Collection
+            </h2>
+            <p class="text-sm text-cream/65 mt-2 max-w-xl">
+              Filter by endemic Philippine wood species or price ceiling. Click <span class="text-ember font-medium">Inspect Exploded Joinery</span> on any piece to jump back to the 180-frame scrubber synchronized to that timber.
+            </p>
+          </div>
+
+          <!-- Species Filter Pills & Price Cap -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <div class="flex flex-wrap items-center gap-1.5 bg-obsidian/90 p-1.5 rounded-2xl border border-cream/10" id="catalog-species-filters">
+              <button type="button" data-filter="All" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-ember text-cream transition-all">All</button>
+              <button type="button" data-filter="Narra" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-cream/70 hover:text-cream transition-all">Narra</button>
+              <button type="button" data-filter="Kamagong" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-cream/70 hover:text-cream transition-all">Kamagong</button>
+              <button type="button" data-filter="Acacia" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-cream/70 hover:text-cream transition-all">Acacia</button>
+              <button type="button" data-filter="Molave" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-cream/70 hover:text-cream transition-all">Molave</button>
+            </div>
+
+            <!-- Price Ceiling Slider -->
+            <div class="bg-obsidian/90 px-4 py-2.5 rounded-2xl border border-cream/10 flex flex-col justify-center min-w-[205px]">
+              <div class="flex items-center justify-between text-[11px] font-mono mb-1.5">
+                <span class="text-cream/55 uppercase">Max Price</span>
+                <span id="price-filter-label" class="text-ember font-medium">₱120,000</span>
+              </div>
+              <input id="price-filter-range" type="range" min="25000" max="120000" step="5000" value="120000" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 mt-10">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CRAFTSMANSHIP & MATERIALITY SECTION -->
+    <section id="craftsmanship" class="max-w-7xl mx-auto px-4 sm:px-8 pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 glass-card rounded-3xl p-8 sm:p-12 flex flex-col justify-between reveal-up">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-ember">Butuan &amp; Caraga Joinery</span>
+            <h3 class="font-serif text-3xl sm:text-5xl font-medium text-cream mt-3 leading-tight">
+              Precision CNC Milling Meets Hand-Rubbed Beeswax &amp; Tung Oil.
+            </h3>
+            <p class="text-sm sm:text-base text-cream/70 mt-4 leading-relaxed">
+              Every FurniCart silhouette is kilned to 8% moisture equilibrium before five-axis sculpting. Whether previewed via our procedural 180-frame exploded renderer or custom studio photography sequences, every joint reflects authentic Caraga woodworking craft.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-8 mt-8 border-t border-cream/10 font-mono">
+            <div>
+              <span class="text-2xl sm:text-3xl font-semibold text-cream">0.05<span class="text-ember text-base">mm</span></span>
+              <span class="block text-[10px] uppercase tracking-wider text-cream/50 mt-1">Mortise Tolerance</span>
+            </div>
+            <div>
+              <span class="text-2xl sm:text-3xl font-semibold text-cream">100<span class="text-ember text-base">%</span></span>
+              <span class="block text-[10px] uppercase tracking-wider text-cream/50 mt-1">DENR Certified Timber</span>
+            </div>
+            <div>
+              <span class="text-2xl sm:text-3xl font-semibold text-cream">180<span class="text-ember text-base">f</span></span>
+              <span class="block text-[10px] uppercase tracking-wider text-cream/50 mt-1">60fps Scroll Scrub</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between reveal-up">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-cream/50">Material Index</span>
+            <h4 class="font-serif text-2xl sm:text-3xl text-cream mt-2">Four Endemic Hardwoods</h4>
+            <ul class="mt-6 space-y-4 text-sm">
+              <li class="flex items-start justify-between gap-4 pb-3 border-b border-cream/10">
+                <div>
+                  <span class="font-medium text-cream flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background:#9E3B24;"></span> Narra (Pterocarpus indicus)
+                  </span>
+                  <p class="text-xs text-cream/55 mt-0.5">Rich crimson-amber grain, satin tung oil sheen.</p>
+                </div>
+                <span class="font-mono text-xs text-ember">740 kg/m³</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 pb-3 border-b border-cream/10">
+                <div>
+                  <span class="font-medium text-cream flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background:#261C1A;"></span> Kamagong (Philippine Ebony)
+                  </span>
+                  <p class="text-xs text-cream/55 mt-0.5">Ultra-dense obsidian heartwood, mirror carnauba wax.</p>
+                </div>
+                <span class="font-mono text-xs text-ember">1,080 kg/m³</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 pb-3 border-b border-cream/10">
+                <div>
+                  <span class="font-medium text-cream flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background:#B87A3D;"></span> Acacia (Samanea saman)
+                  </span>
+                  <p class="text-xs text-cream/55 mt-0.5">Warm golden-honey ribbon figure, raw beeswax.</p>
+                </div>
+                <span class="font-mono text-xs text-ember">640 kg/m³</span>
+              </li>
+              <li class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="font-medium text-cream flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background:#7A5C43;"></span> Molave (Vitex parviflora)
+                  </span>
+                  <p class="text-xs text-cream/55 mt-0.5">Weathered bronze-taupe structural hardwood.</p>
+                </div>
+                <span class="font-mono text-xs text-ember">920 kg/m³</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#scrub-stage" class="mt-8 w-full py-3.5 rounded-2xl bg-cream/5 hover:bg-ember text-cream text-xs font-semibold uppercase tracking-widest text-center border border-cream/10 hover:border-ember transition-all">
+            Return to 180-Frame Scrub Stage ↑
+          </a>
+        </div>
+      </div>
+
+      <footer class="mt-16 pt-8 border-t border-cream/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/45 font-mono">
+        <span>© 2026 FURNICART ATELIER · BUTUAN CITY, CARAGA, PHILIPPINES</span>
+        <span>SCROLL-SCRUBBED 180F ENGINE · CHARCOAL BLACK / WARM IVORY / MUTED FOREST GREEN</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- SLIDE-OVER FROSTED CART DRAWER (PayMongo / COD Checkout Summary) -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 bg-obsidian/75 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md glass-hud border-l border-cream/15 translate-x-full transition-transform duration-500 ease-atelier flex flex-col justify-between p-6 sm:p-8" aria-label="Shopping Cart">
+    <div class="overflow-y-auto pr-1">
+      <div class="flex items-center justify-between pb-5 border-b border-cream/10">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-ember">Atelier Acquisition</span>
+          <h3 class="font-serif text-2xl sm:text-3xl text-cream">Your FurniCart</h3>
+        </div>
+        <button id="cart-close-btn" type="button" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-ember text-cream flex items-center justify-center transition-colors" aria-label="Close cart">
+          ✕
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="mt-5 space-y-3.5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Payment Method Selector (PayMongo / COD) -->
+      <div class="mt-6 pt-5 border-t border-cream/10">
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-cream/55 block mb-2.5">Settlement Method</span>
+        <div class="grid grid-cols-2 gap-2.5" id="payment-method-group">
+          <button type="button" data-pay="paymongo" class="pay-method-btn p-3 rounded-2xl border border-ember bg-ember/15 text-left transition-all">
+            <span class="block text-xs font-semibold text-cream">PayMongo</span>
+            <span class="block font-mono text-[10px] text-cream/65 mt-0.5">GCash · Maya · Card</span>
+          </button>
+          <button type="button" data-pay="cod" class="pay-method-btn p-3 rounded-2xl border border-cream/10 bg-obsidian/60 text-left hover:border-cream/25 transition-all">
+            <span class="block text-xs font-semibold text-cream">White-Glove COD</span>
+            <span class="block font-mono text-[10px] text-cream/65 mt-0.5">Pay upon PH delivery</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer / Checkout Summary -->
+    <div class="pt-5 border-t border-cream/10 mt-4">
+      <div class="space-y-1.5 text-xs font-mono mb-4">
+        <div class="flex justify-between text-cream/60">
+          <span>Insured Timber Crating (PH)</span>
+          <span class="text-cream">Complimentary</span>
+        </div>
+        <div class="flex justify-between text-cream/60">
+          <span>Selected Gateway</span>
+          <span id="checkout-gateway-label" class="text-ember">PayMongo Instant</span>
+        </div>
+        <div class="flex justify-between items-baseline pt-2 border-t border-cream/10">
+          <span class="text-cream/80 uppercase tracking-wider">Total (VAT Incl.)</span>
+          <span id="cart-subtotal" class="font-serif text-2xl sm:text-3xl font-semibold text-cream">₱0</span>
+        </div>
+      </div>
+
+      <button id="checkout-btn" type="button" class="w-full py-4 rounded-2xl bg-ember hover:bg-ember-glow text-cream text-xs font-semibold uppercase tracking-[0.18em] transition-all shadow-xl shadow-ember/25 active:scale-[0.99]">
+        Complete Bespoke Order
+      </button>
+      <p id="checkout-confirmation" class="hidden mt-3 text-center text-xs text-ember font-mono font-medium">
+        ✓ Order dossier locked. Concierge will confirm grain slab photos within 2 hours.
+      </p>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       APPLICATION ENGINE: 180-FRAME LERP SCRUBBER + PROCEDURAL 3D JOINERY
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. WOOD SPECIES & STOREFRONT CATALOG DATA
+      // =========================================================================
+      const WOOD_SPECIES = {
+        Narra: {
+          name: 'Narra',
+          hex: '#9E3B24',
+          lightHex: '#C85A3B',
+          darkHex: '#4E190D',
+          grainHex: '#3A1108',
+          finish: 'Hand-Rubbed Tung Oil'
+        },
+        Kamagong: {
+          name: 'Kamagong',
+          hex: '#2E2320',
+          lightHex: '#52413C',
+          darkHex: '#130E0D',
+          grainHex: '#0A0707',
+          finish: 'Carnauba Mirror Wax'
+        },
+        Acacia: {
+          name: 'Acacia',
+          hex: '#B87A3D',
+          lightHex: '#DDA061',
+          darkHex: '#683E17',
+          grainHex: '#4D2C0E',
+          finish: 'Raw Organic Beeswax'
+        },
+        Molave: {
+          name: 'Molave',
+          hex: '#7A5C43',
+          lightHex: '#A38063',
+          darkHex: '#423021',
+          grainHex: '#2E2015',
+          finish: 'Smoked Linseed Seal'
+        }
+      };
+
+      const FURNITURE_CATALOG = [
+        {
+          id: 'fc-01',
+          name: 'Siargao Cantilever Lounge',
+          species: 'Narra',
+          silhouette: 'chair',
+          price: 48500,
+          dims: '82 × 76 × 74 cm',
+          tag: 'Hero Specimen · 01',
+          description: 'Monolithic mortised Narra sled frame with hand-woven Palawan solihiya backrest, turned brass pins, and full-grain saddle leather cushions.'
+        },
+        {
+          id: 'fc-02',
+          name: 'Mayon Monolith Credenza',
+          species: 'Kamagong',
+          silhouette: 'credenza',
+          price: 94000,
+          dims: '210 × 48 × 72 cm',
+          tag: 'Limited Reserve',
+          description: 'Architectural low-profile sideboard carved from dense Kamagong heartwood with fluted acoustic doors and brass shadow reveals.'
+        },
+        {
+          id: 'fc-03',
+          name: 'Agusan Plinth Dining Table',
+          species: 'Acacia',
+          silhouette: 'table',
+          price: 76000,
+          dims: '240 × 100 × 75 cm',
+          tag: 'Architectural',
+          description: 'Chamfered solid Acacia slab anchored by twin brutalist timber bridge piers and inlaid brass spine.'
+        },
+        {
+          id: 'fc-04',
+          name: 'Butuan Balangay Easy Chair',
+          species: 'Molave',
+          silhouette: 'chair',
+          price: 42000,
+          dims: '78 × 80 × 71 cm',
+          tag: 'Heritage Joinery',
+          description: 'Inspired by pre-colonial Caraga boat-building joinery, sculpted in weather-resistant Molave with cane weave.'
+        },
+        {
+          id: 'fc-05',
+          name: 'Cordillera Vessel Console',
+          species: 'Narra',
+          silhouette: 'credenza',
+          price: 63500,
+          dims: '165 × 44 × 78 cm',
+          tag: 'Gallery Edition',
+          description: 'Cantilevered crimson Narra gallery console featuring concealed sliding mortise drawers.'
+        },
+        {
+          id: 'fc-06',
+          name: 'Batanes Basalt & Timber Table',
+          species: 'Kamagong',
+          silhouette: 'table',
+          price: 112000,
+          dims: '180 × 95 × 40 cm',
+          tag: 'Collector Piece',
+          description: 'Low ceremonial salon table pairing mirror-honed Kamagong with brushed C36000 brass joinery.'
+        }
+      ];
+
+      // =========================================================================
+      // 2. APPLICATION & SCRUBBER STATE
+      // =========================================================================
+      const TOTAL_FRAMES = 180;
+      const state = {
+        activeSpecies: 'Narra',
+        activeSpecimenName: 'SIARGAO LOUNGE',
+        targetFrame: 0,      // Driven immediately by scroll position (0 .. 179)
+        currentFrame: 0,     // Smoothly interpolated via lerp at 60fps
+        customImages: [],    // Holds preloaded Image objects if user drops/loads frames
+        useCustomFrames: false,
+        filterSpecies: 'All',
+        maxPrice: 120000,
+        paymentMethod: 'paymongo',
+        cart: [
+          { ...FURNITURE_CATALOG[0], qty: 1 },
+          { ...FURNITURE_CATALOG[3], qty: 1 }
+        ]
+      };
+
+      // =========================================================================
+      // 3. AUTOMATIC PATH DETECTION FOR ./frames/frame_0001.jpg + DRAG/DROP LOADER
+      // =========================================================================
+      function tryAutoDetectLocalFrames() {
+        const probe = new Image();
+        probe.onload = () => {
+          // If ./frames/frame_0001.jpg exists on server, preload all 180 frames!
+          const loaded = new Array(TOTAL_FRAMES);
+          let successCount = 0;
+          for (let i = 1; i <= TOTAL_FRAMES; i++) {
+            const img = new Image();
+            const padded = String(i).padStart(4, '0');
+            img.src = `./frames/frame_${padded}.jpg`;
+            img.onload = () => {
+              loaded[i - 1] = img;
+              successCount++;
+              if (successCount >= 10) {
+                state.customImages = loaded;
+                state.useCustomFrames = true;
+                document.getElementById('frame-source-badge').textContent = `Local Frames (${successCount}f)`;
+              }
+            };
+          }
+        };
+        probe.onerror = () => {
+          // Gracefully stays in High-Craft Procedural 180-Frame Joinery Mode
+        };
+        probe.src = './frames/frame_0001.jpg';
+      }
+
+      // Handle User Folder / Multi-File Frame Upload
+      const fileInput = document.getElementById('custom-frames-input');
+      document.getElementById('load-frames-btn').addEventListener('click', () => fileInput.click());
+      document.getElementById('mobile-load-frames-btn').addEventListener('click', () => fileInput.click());
+
+      fileInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || [])
+          .filter((f) => f.type.startsWith('image/'))
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+        if (files.length === 0) return;
+
+        const imgs = [];
+        let loadedCount = 0;
+        files.forEach((file, idx) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              imgs[idx] = img;
+              loadedCount++;
+              if (loadedCount === files.length) {
+                state.customImages = imgs;
+                state.useCustomFrames = true;
+                document.getElementById('frame-source-badge').textContent = `Custom (${files.length}f)`;
+                showToast(`Loaded ${files.length} custom scroll frames`);
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      // Drag-and-drop image sequence onto the sticky viewport
+      const stickyViewport = document.getElementById('sticky-viewport');
+      stickyViewport.addEventListener('dragover', (e) => {
+        e.preventDefault();
+      });
+      stickyViewport.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const files = Array.from(e.dataTransfer.files || [])
+          .filter((f) => f.type.startsWith('image/'))
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+        if (files.length === 0) return;
+
+        const imgs = [];
+        let loadedCount = 0;
+        files.forEach((file, idx) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            imgs[idx] = img;
+            loadedCount++;
+            if (loadedCount === files.length) {
+              state.customImages = imgs;
+              state.useCustomFrames = true;
+              document.getElementById('frame-source-badge').textContent = `Dropped (${files.length}f)`;
+              showToast(`Mounted ${files.length} dropped sequence frames`);
+            }
+          };
+          img.src = url;
+        });
+      });
+
+      // =========================================================================
+      // 4. HIGH-DPI HTML5 <CANVAS> PROCEDURAL 3D EXPLODED JOINERY RENDERER
+      // =========================================================================
+      const canvas = document.getElementById('scrub-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Isometric 3D Projection Helper (Turns 3D chair coordinates into crisp 2D studio space)
+      function isoProject(x, y, z, yaw, pitch, scale, cx, cy) {
+        // Rotate around Y axis (yaw)
+        const cosY = Math.cos(yaw);
+        const sinY = Math.sin(yaw);
+        const rx = x * cosY - z * sinY;
+        const rz = x * sinY + z * cosY;
+
+        // Rotate around X axis (pitch)
+        const cosX = Math.cos(pitch);
+        const sinX = Math.sin(pitch);
+        const ry = y * cosX - rz * sinX;
+
+        return {
+          x: cx + rx * scale,
+          y: cy - ry * scale
+        };
+      }
+
+      // Draw a 3D Shaded Architectural Prism (Box) in Isometric Space
+      function draw3DBox(opts) {
+        const { x, y, z, w, h, d, yaw, pitch, scale, cx, cy, topColor, leftColor, rightColor, strokeColor } = opts;
+        const hw = w / 2;
+        const hh = h / 2;
+        const hd = d / 2;
+
+        // 8 vertices of the 3D box
+        const pts = [
+          isoProject(x - hw, y + hh, z + hd, yaw, pitch, scale, cx, cy), // 0: top-front-left
+          isoProject(x + hw, y + hh, z + hd, yaw, pitch, scale, cx, cy), // 1: top-front-right
+          isoProject(x + hw, y + hh, z - hd, yaw, pitch, scale, cx, cy), // 2: top-back-right
+          isoProject(x - hw, y + hh, z - hd, yaw, pitch, scale, cx, cy), // 3: top-back-left
+          isoProject(x - hw, y - hh, z + hd, yaw, pitch, scale, cx, cy), // 4: bot-front-left
+          isoProject(x + hw, y - hh, z + hd, yaw, pitch, scale, cx, cy), // 5: bot-front-right
+          isoProject(x + hw, y - hh, z - hd, yaw, pitch, scale, cx, cy), // 6: bot-back-right
+          isoProject(x - hw, y - hh, z - hd, yaw, pitch, scale, cx, cy)  // 7: bot-back-left
+        ];
+
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 1;
+
+        // Top Face
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        ctx.lineTo(pts[1].x, pts[1].y);
+        ctx.lineTo(pts[2].x, pts[2].y);
+        ctx.lineTo(pts[3].x, pts[3].y);
+        ctx.closePath();
+        ctx.fillStyle = topColor;
+        ctx.fill();
+        if (strokeColor) {
+          ctx.strokeStyle = strokeColor;
+          ctx.stroke();
+        }
+
+        // Left / Front-Left Face
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        ctx.lineTo(pts[3].x, pts[3].y);
+        ctx.lineTo(pts[7].x, pts[7].y);
+        ctx.lineTo(pts[4].x, pts[4].y);
+        ctx.closePath();
+        ctx.fillStyle = leftColor;
+        ctx.fill();
+        if (strokeColor) ctx.stroke();
+
+        // Right / Front-Right Face
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        ctx.lineTo(pts[1].x, pts[1].y);
+        ctx.lineTo(pts[5].x, pts[5].y);
+        ctx.lineTo(pts[4].x, pts[4].y);
+        ctx.closePath();
+        ctx.fillStyle = rightColor;
+        ctx.fill();
+        if (strokeColor) ctx.stroke();
+      }
+
+      // Draw Woven Palawan Solihiya Cane Panel
+      function drawSolihiyaBackrest(opts) {
+        const { x, y, z, w, h, yaw, pitch, scale, cx, cy, wood } = opts;
+        // Outer Timber Frame of Backrest
+        draw3DBox({
+          x, y, z, w, h, d: 0.08, yaw, pitch, scale, cx, cy,
+          topColor: wood.lightHex,
+          leftColor: wood.hex,
+          rightColor: wood.darkHex,
+          strokeColor: 'rgba(245,240,232,0.16)'
+        });
+
+        // Inner Woven Rattan Lattice Window
+        const iw = w * 0.76;
+        const ih = h * 0.74;
+        const corners = [
+          isoProject(x - iw / 2, y + ih / 2, z + 0.045, yaw, pitch, scale, cx, cy),
+          isoProject(x + iw / 2, y + ih / 2, z + 0.045, yaw, pitch, scale, cx, cy),
+          isoProject(x + iw / 2, y - ih / 2, z + 0.045, yaw, pitch, scale, cx, cy),
+          isoProject(x - iw / 2, y - ih / 2, z + 0.045, yaw, pitch, scale, cx, cy)
+        ];
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(corners[0].x, corners[0].y);
+        corners.forEach((p) => ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fillStyle = '#19140E';
+        ctx.fill();
+        ctx.clip();
+
+        // Draw Octagonal Solihiya Rattan Strands
+        ctx.strokeStyle = '#C99E67';
+        ctx.lineWidth = 1.35;
+        const steps = 11;
+        for (let i = -steps; i <= steps; i++) {
+          const offset = i * 0.11;
+          const p1 = isoProject(x - iw, y + offset, z + 0.048, yaw, pitch, scale, cx, cy);
+          const p2 = isoProject(x + iw, y + offset + iw * 0.65, z + 0.048, yaw, pitch, scale, cx, cy);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+
+          const p3 = isoProject(x - iw, y + offset, z + 0.048, yaw, pitch, scale, cx, cy);
+          const p4 = isoProject(x + iw, y + offset - iw * 0.65, z + 0.048, yaw, pitch, scale, cx, cy);
+          ctx.beginPath();
+          ctx.moveTo(p3.x, p3.y);
+          ctx.lineTo(p4.x, p4.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Render a Single Frame (0 .. 179) of the Exploded Siargao Cantilever Lounge Chair
+      function renderFrame(frameFloat) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        ctx.clearRect(0, 0, vw, vh);
+
+        // 1. If user loaded/dropped custom frame sequence images, render cover-fit frame!
+        if (state.useCustomFrames && state.customImages.length > 0) {
+          const maxIdx = state.customImages.length - 1;
+          const idx = Math.min(maxIdx, Math.max(0, Math.round((frameFloat / (TOTAL_FRAMES - 1)) * maxIdx)));
+          const img = state.customImages[idx];
+          if (img && img.complete) {
+            const imgRatio = img.width / img.height;
+            const winRatio = vw / vh;
+            let drawW = vw;
+            let drawH = vh;
+            let offsetX = 0;
+            let offsetY = 0;
+            if (winRatio > imgRatio) {
+              drawH = vw / imgRatio;
+              offsetY = (vh - drawH) / 2;
+            } else {
+              drawW = vh * imgRatio;
+              offsetX = (vw - drawW) / 2;
+            }
+            ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+            return;
+          }
+        }
+
+        // 2. High-Craft Procedural 3D Exploded Joinery Renderer
+        const progress = Math.min(1, Math.max(0, frameFloat / (TOTAL_FRAMES - 1)));
+        // Smooth ease-in-out curve for mechanical disassembly
+        const ease = progress < 0.5
+          ? 2 * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+        const wood = WOOD_SPECIES[state.activeSpecies];
+        const isDesktop = vw >= 1024;
+        const cx = isDesktop ? vw * 0.60 : vw * 0.50;
+        const cy = vh * 0.53;
+        const scale = Math.min(vw, vh) * (isDesktop ? 0.25 : 0.22);
+
+        // Subtle camera orbit across the 180 frames
+        const yaw = -0.62 + progress * 0.44;
+        const pitch = 0.34 + Math.sin(progress * Math.PI) * 0.08;
+
+        // Ambient Studio Floor Pedestal Ring (Muted Forest Green #3d634d on Warm Ivory #f3ecda)
+        ctx.save();
+        ctx.translate(cx, cy + scale * 1.15);
+        ctx.scale(1, 0.38);
+        const grad = ctx.createRadialGradient(0, 0, scale * 0.2, 0, 0, scale * 1.9);
+        grad.addColorStop(0, 'rgba(61, 99, 77, 0.22)');
+        grad.addColorStop(0.6, 'rgba(39, 41, 40, 0.06)');
+        grad.addColorStop(1, 'rgba(243, 236, 218, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, scale * 1.9, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(61, 99, 77, 0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, scale * (1.35 + ease * 0.22), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Exploded Offsets for Each Sub-Assembly
+        const sideSplitX = ease * 0.88;     // Left & right sled frames separate outward
+        const seatLiftY = ease * 0.48;      // Seat cushion floats upward
+        const deckDropY = ease * -0.26;     // Mortised timber deck drops slightly
+        const backPushZ = ease * -0.82;     // Woven solihiya backrest slides backward
+        const backLiftY = ease * 0.32;
+        const pinOutX = ease * 1.25;        // Brass joinery pins extract outward
+
+        // Helper for exploded technical leader lines when expanded
+        function drawLeaderLine(pFrom, pTo, label) {
+          if (ease < 0.18) return;
+          const alpha = Math.min(1, (ease - 0.18) * 1.8);
+          ctx.save();
+          ctx.strokeStyle = `rgba(61, 99, 77, ${alpha * 0.85})`;
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.moveTo(pFrom.x, pFrom.y);
+          ctx.lineTo(pTo.x, pTo.y);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.fillStyle = `rgba(39, 41, 40, ${alpha * 0.94})`;
+          ctx.font = '500 10px "JetBrains Mono", monospace';
+          ctx.fillText(label, pTo.x + 6, pTo.y + 3);
+          ctx.restore();
+        }
+
+        // --- A. RIGHT TIMBER SLED FRAME (Back layer in isometric view) ---
+        const rightX = 0.76 + sideSplitX;
+        // Sled Runner
+        draw3DBox({
+          x: rightX, y: -0.78, z: 0, w: 0.11, h: 0.10, d: 1.48,
+          yaw, pitch, scale, cx, cy,
+          topColor: wood.lightHex, leftColor: wood.hex, rightColor: wood.darkHex,
+          strokeColor: 'rgba(245,240,232,0.14)'
+        });
+        // Front & Rear Posts
+        draw3DBox({
+          x: rightX, y: -0.28, z: 0.56, w: 0.11, h: 0.92, d: 0.14,
+          yaw, pitch, scale, cx, cy,
+          topColor: wood.lightHex, leftColor: wood.hex, rightColor: wood.darkHex,
+          strokeColor: 'rgba(245,240,232,0.14)'
+        });
+        draw3DBox({
+          x: rightX, y: -0.20, z: -0.56, w: 0.11, h: 1.08, d: 0.14,
+          yaw, pitch, scale, cx, cy,
+          topColor: wood.lightHex, leftColor: wood.hex, rightColor: wood.darkHex,
+          strokeColor: 'rgba(245,240,232,0.14)'
+        });
+        // Sculpted Armrest
+        draw3DBox({
+          x: rightX, y: 0.24, z: 0.02, w: 0.16, h: 0.09, d: 1.42,
+          yaw, pitch, scale, cx, cy,
+          topColor: wood.lightHex, leftColor: wood.hex, rightColor: wood.darkHex,
+          strokeColor: 'rgba(245,240,232,0.18)'
+        });
+
+        // --- B. WOVEN PALAWAN SOLIHIYA BACKREST ---
+        drawSolihiyaBackrest({
+          x: 0, y: 0.36 + backLiftY, z: -0.56 + backPushZ,
+          w: 1.38, h: 0.88,
+          yaw, pitch, scale, cx, cy, wood
+        });
+
+        // --- C. MORTISED TIMBER SEAT DECK & CROSS TENONS ---
+        draw3DBox({
+          x: 0, y: -0.24 + deckDropY, z: 0.04, w: 1.44, h: 0.10, d: 1.24,
+          yaw, pitch, scale, cx, cy,
+          topColor: wood.lightHex, leftColor: wood.hex, rightColor: wood.darkHex,
+          strokeColor: 'rgba(245,240,232,0.16)'
+        });
+
+        // Exposed Haunched Tenon Pegs when exploded
+        if (ease > 0.05) {
+          [-0.76, 0.76].forEach((tx) => {
+            draw3DBox({
+              x: tx, y: -0.24 + deckDropY, z: 0.44, w: 0.14, h: 0.06, d: 0.08,
+              yaw, pitch, scale, cx, cy,
+              topColor: '#5B876D', leftColor: '#3d634d', rightColor: '#272928'
+            });
+          });
+        }
+
+        // --- D. CHARCOAL BLACK (#272928) LEATHER SEAT & LUMBAR CUSHIONS ---
+        // Seat Cushion
+        draw3DBox({
+          x: 0, y: -0.05 + seatLiftY, z: 0.08, w: 1.34, h: 0.20, d: 1.16,
+          yaw, pitch, scale, cx, cy,
+          topColor: '#323534', leftColor: '#272928', rightColor: '#1B1D1C',
+          strokeColor: 'rgba(61, 99, 77, 0.48)'
+        });
+        // Piping Stitch Accent in Muted Forest Green (#3d634d)
+        draw3DBox({
+          x: 0, y: 0.055 + seatLiftY, z: 0.08, w: 1.35, h: 0.018, d: 1.17,
+          yaw, pitch, scale, cx, cy,
+          topColor: '#548066', leftColor: '#3d634d', rightColor: '#294535'
+        });
+
+        // Lumbar Cushion
+        draw3DBox({
+          x: 0, y: 0.34 + seatLiftY * 1.25, z: -0.34 + backPushZ * 0.45, w: 1.28, h: 0.62, d: 0.18,
+          yaw, pitch, scale, cx, cy,
+          topColor: '#353837', leftColor: '#272928', rightColor: '#1C1E1D',
+          strokeColor: 'rgba(39, 41, 40, 0.25)'
+        });
+
+        // --- E. LEFT TIMBER SLED FRAME (Foreground layer) ---
+        const leftX = -0.76 - sideSplitX;
+        draw3DBox({
+          x: leftX, y: -0.78, z: 0, w: 0.11, h: 0.10, d: 1.48,
+          yaw, pitch, scale, cx, cy,
+          topColor: wood.lightHex, leftColor: wood.hex, rightColor: wood.darkHex,
+          strokeColor: 'rgba(245,240,232,0.16)'
+        });
+        draw3DBox({
+          x: leftX, y: -0.28, z: 0.56, w: 0.11, h: 0.92, d: 0.14,
+          yaw, pitch, scale, cx, cy,
+          topColor: wood.lightHex, leftColor: wood.hex, rightColor: wood.darkHex,
+          strokeColor: 'rgba(245,240,232,0.16)'
+        });
+        draw3DBox({
+          x: leftX, y: -0.20, z: -0.56, w: 0.11, h: 1.08, d: 0.14,
+          yaw, pitch, scale, cx, cy,
+          topColor: wood.lightHex, leftColor: wood.hex, rightColor: wood.darkHex,
+          strokeColor: 'rgba(245,240,232,0.16)'
+        });
+        draw3DBox({
+          x: leftX, y: 0.24, z: 0.02, w: 0.16, h: 0.09, d: 1.42,
+          yaw, pitch, scale, cx, cy,
+          topColor: wood.lightHex, leftColor: wood.hex, rightColor: wood.darkHex,
+          strokeColor: 'rgba(245,240,232,0.22)'
+        });
+
+        // --- F. TURNED C36000 BRASS JOINERY PINS (Extracted outward) ---
+        [-1, 1].forEach((dir) => {
+          const px = dir * (0.82 + pinOutX);
+          draw3DBox({
+            x: px, y: 0.24, z: 0.56, w: 0.16, h: 0.045, d: 0.045,
+            yaw, pitch, scale, cx, cy,
+            topColor: '#F2C185', leftColor: '#D4944A', rightColor: '#9E682A'
+          });
+          draw3DBox({
+            x: px, y: 0.24, z: -0.56, w: 0.16, h: 0.045, d: 0.045,
+            yaw, pitch, scale, cx, cy,
+            topColor: '#F2C185', leftColor: '#D4944A', rightColor: '#9E682A'
+          });
+        });
+
+        // --- G. TECHNICAL CALLOUT LEADER LINES ON CANVAS ---
+        const pArm = isoProject(leftX, 0.28, 0.45, yaw, pitch, scale, cx, cy);
+        const pArmLabel = { x: pArm.x - 135, y: pArm.y - 24 };
+        drawLeaderLine(pArm, pArmLabel, `${wood.name.toUpperCase()} SLED RAIL`);
+
+        const pCane = isoProject(0.55, 0.55 + backLiftY, -0.56 + backPushZ, yaw, pitch, scale, cx, cy);
+        const pCaneLabel = { x: pCane.x + 26, y: pCane.y - 26 };
+        drawLeaderLine(pCane, pCaneLabel, 'SOLIHIYA RATTAN');
+
+        const pPin = isoProject(-0.88 - pinOutX, 0.24, 0.56, yaw, pitch, scale, cx, cy);
+        const pPinLabel = { x: pPin.x - 125, y: pPin.y + 22 };
+        drawLeaderLine(pPin, pPinLabel, 'C36000 BRASS PIN');
+      }
+
+      // =========================================================================
+      // 5. SCROLL-LINKED MILESTONE CHOREOGRAPHY & 60FPS LERP LOOP
+      // =========================================================================
+      const scrubSection = document.getElementById('scrub-stage');
+      const callouts = [
+        document.getElementById('callout-0'),
+        document.getElementById('callout-1'),
+        document.getElementById('callout-2'),
+        document.getElementById('callout-3')
+      ];
+
+      function updateScrollTarget() {
+        const rect = scrubSection.getBoundingClientRect();
+        const scrollableDistance = Math.max(1, scrubSection.offsetHeight - window.innerHeight);
+        const scrolled = Math.min(scrollableDistance, Math.max(0, -rect.top));
+        const progress = scrolled / scrollableDistance;
+        state.targetFrame = progress * (TOTAL_FRAMES - 1);
+      }
+
+      window.addEventListener('scroll', updateScrollTarget, { passive: true });
+      updateScrollTarget();
+
+      function updateHUDAndCallouts(frameFloat) {
+        const progress = frameFloat / (TOTAL_FRAMES - 1);
+        const frameInt = Math.min(TOTAL_FRAMES, Math.max(1, Math.round(frameFloat) + 1));
+
+        document.getElementById('hud-frame-counter').textContent = `${String(frameInt).padStart(3, '0')} / ${TOTAL_FRAMES}`;
+        document.getElementById('hud-expansion-pct').textContent = `${(progress * 100).toFixed(1)}%`;
+        document.getElementById('scroll-rail-fill').style.height = `${Math.max(2, progress * 100)}%`;
+
+        // Toggle the 4 Editorial Callouts based on exact scroll milestones
+        let activeIdx = 0;
+        if (progress < 0.23) activeIdx = 0;
+        else if (progress < 0.53) activeIdx = 1;
+        else if (progress < 0.83) activeIdx = 2;
+        else activeIdx = 3;
+
+        callouts.forEach((el, idx) => {
+          el.classList.toggle('is-active', idx === activeIdx);
+        });
+      }
+
+      function tick() {
+        // Smooth lerp interpolation for silky Apple-style frame scrubbing
+        state.currentFrame += (state.targetFrame - state.currentFrame) * 0.11;
+        renderFrame(state.currentFrame);
+        updateHUDAndCallouts(state.currentFrame);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      // =========================================================================
+      // 6. WOOD SPECIES SWITCHER & TOAST FEEDBACK
+      // =========================================================================
+      let toastTimer;
+      function showToast(msg) {
+        const toast = document.getElementById('atelier-toast');
+        document.getElementById('toast-message').textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      function setWoodSpecies(speciesKey, specimenTitle) {
+        const spec = WOOD_SPECIES[speciesKey];
+        if (!spec) return;
+        state.activeSpecies = speciesKey;
+
+        if (specimenTitle) {
+          state.activeSpecimenName = specimenTitle.toUpperCase();
+          document.getElementById('hud-specimen-name').textContent = state.activeSpecimenName;
+        }
+
+        document.getElementById('nav-species-label').textContent = spec.name;
+        document.getElementById('nav-species-dot').style.backgroundColor = spec.hex;
+        document.getElementById('callout-wood-finish').textContent = spec.finish;
+
+        document.querySelectorAll('.species-hud-btn').forEach((btn) => {
+          const isMatch = btn.dataset.species === speciesKey;
+          btn.classList.toggle('bg-ember', isMatch);
+          btn.classList.toggle('text-cream', isMatch);
+          btn.classList.toggle('shadow-md', isMatch);
+          btn.classList.toggle('shadow-ember/25', isMatch);
+          btn.classList.toggle('text-cream/75', !isMatch);
+        });
+      }
+
+      document.querySelectorAll('.species-hud-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setWoodSpecies(btn.dataset.species);
+          showToast(`Timber synced to ${btn.dataset.species}`);
+        });
+      });
+
+      document.getElementById('scroll-top-replay-btn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // =========================================================================
+      // 7. STOREFRONT CATALOG, 3D CARD TILT & EXPLODED JOINERY JUMP
+      // =========================================================================
+      const formatPHP = (n) => '₱' + n.toLocaleString('en-PH');
+
+      function getArchitecturalSVG(type, accentHex) {
+        if (type === 'credenza') {
+          return `
+            <svg class="w-44 h-28 relative z-10 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 200 110" fill="none">
+              <rect x="20" y="34" width="160" height="38" rx="4" fill="${accentHex}" fill-opacity="0.32" stroke="#272928" stroke-opacity="0.82" stroke-width="1.5"/>
+              <line x1="73" y1="34" x2="73" y2="72" stroke="#272928" stroke-opacity="0.45" stroke-width="1.2"/>
+              <line x1="127" y1="34" x2="127" y2="72" stroke="#272928" stroke-opacity="0.45" stroke-width="1.2"/>
+              <line x1="36" y1="72" x2="32" y2="94" stroke="#3d634d" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="164" y1="72" x2="168" y2="94" stroke="#3d634d" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`;
+        }
+        if (type === 'table') {
+          return `
+            <svg class="w-44 h-28 relative z-10 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 200 110" fill="none">
+              <rect x="18" y="36" width="164" height="10" rx="3" fill="${accentHex}" fill-opacity="0.45" stroke="#272928" stroke-opacity="0.82" stroke-width="1.5"/>
+              <rect x="48" y="46" width="18" height="44" rx="2" fill="${accentHex}" fill-opacity="0.28" stroke="#272928" stroke-opacity="0.7" stroke-width="1.4"/>
+              <rect x="134" y="46" width="18" height="44" rx="2" fill="${accentHex}" fill-opacity="0.28" stroke="#272928" stroke-opacity="0.7" stroke-width="1.4"/>
+              <line x1="66" y1="74" x2="134" y2="74" stroke="#3d634d" stroke-width="2.2"/>
+            </svg>`;
+        }
+        return `
+          <svg class="w-44 h-28 relative z-10 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 200 110" fill="none">
+            <path d="M62 24L74 72H138L146 52" stroke="#272928" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M58 52H144" stroke="#3d634d" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M66 72L58 92H144L136 72" stroke="${accentHex}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="76" y="58" width="58" height="11" rx="4" fill="${accentHex}" fill-opacity="0.48"/>
+          </svg>`;
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById('catalog-grid');
+        const filtered = FURNITURE_CATALOG.filter((item) => {
+          const matchesSpecies = state.filterSpecies === 'All' || item.species === state.filterSpecies;
+          const matchesPrice = item.price <= state.maxPrice;
+          return matchesSpecies && matchesPrice;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full py-16 text-center glass-card rounded-3xl">
+              <p class="font-serif text-2xl text-cream">No hardwood pieces match this filter.</p>
+              <button type="button" id="reset-filters-btn" class="mt-4 px-5 py-2.5 rounded-full bg-ember text-cream text-xs font-semibold">Reset Filters</button>
+            </div>
+          `;
+          document.getElementById('reset-filters-btn').addEventListener('click', () => {
+            state.filterSpecies = 'All';
+            state.maxPrice = 120000;
+            document.getElementById('price-filter-range').value = 120000;
+            document.getElementById('price-filter-label').textContent = formatPHP(120000);
+            updateFilterButtons();
+            renderCatalog();
+          });
+          return;
+        }
+
+        grid.innerHTML = filtered.map((item) => {
+          const wood = WOOD_SPECIES[item.species];
+          return `
+            <article class="glass-card rounded-3xl p-6 flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-5">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian/85 border border-cream/10 text-[11px] font-mono text-cream/90">
+                    <span class="w-2 h-2 rounded-full" style="background:${wood.hex};"></span>
+                    ${item.species}
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-cream/45">${item.tag}</span>
+                </div>
+
+                <!-- Architectural Preview Box with Inspect Exploded Joinery Button -->
+                <div class="relative h-44 rounded-2xl bg-obsidian/80 border border-cream/5 mb-6 flex items-center justify-center overflow-hidden">
+                  <div class="absolute inset-0 opacity-35 group-hover:opacity-60 transition-opacity" style="background: radial-gradient(circle at 50% 60%, ${wood.hex}66, transparent 70%);"></div>
+                  ${getArchitecturalSVG(item.silhouette, wood.hex)}
+                  <button type="button" data-inspect-id="${item.id}" class="inspect-joinery-btn absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-charcoal/95 hover:bg-ember text-cream border border-cream/15 hover:border-ember text-[11px] font-mono flex items-center gap-1.5 transition-all">
+                    <span>Inspect Exploded Joinery</span>
+                    <span>↑</span>
+                  </button>
+                </div>
+
+                <h3 class="font-serif text-2xl font-medium text-cream group-hover:text-ember transition-colors">${item.name}</h3>
+                <p class="text-xs text-cream/60 mt-2 leading-relaxed">${item.description}</p>
+              </div>
+
+              <div class="pt-5 mt-6 border-t border-cream/10 flex items-center justify-between gap-3">
+                <div>
+                  <span class="block font-mono text-[10px] uppercase text-cream/40">${item.dims}</span>
+                  <span class="font-serif text-2xl font-semibold text-cream">${formatPHP(item.price)}</span>
+                </div>
+                <button type="button" data-add-id="${item.id}" class="add-cart-trigger px-4 py-2.5 rounded-2xl bg-cream/10 hover:bg-ember text-cream text-xs font-semibold tracking-wide transition-all active:scale-95">
+                  + Add to Cart
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // 3D Card Hover Tilt
+        document.querySelectorAll('#catalog-grid article').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+          });
+        });
+
+        // "Inspect Exploded Joinery" jumps back to the 400vh canvas at mid-explosion with that species active
+        document.querySelectorAll('.inspect-joinery-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const product = FURNITURE_CATALOG.find((p) => p.id === btn.dataset.inspectId);
+            if (!product) return;
+            setWoodSpecies(product.species, product.name);
+            const targetScrollY = scrubSection.offsetTop + (scrubSection.offsetHeight - window.innerHeight) * 0.62;
+            window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+            showToast(`Inspecting ${product.species} Exploded Joinery`);
+          });
+        });
+
+        document.querySelectorAll('.add-cart-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const product = FURNITURE_CATALOG.find((p) => p.id === btn.dataset.addId);
+            if (product) addToCart(product);
+          });
+        });
+      }
+
+      function updateFilterButtons() {
+        document.querySelectorAll('.filter-pill').forEach((pill) => {
+          const active = pill.dataset.filter === state.filterSpecies;
+          pill.classList.toggle('bg-ember', active);
+          pill.classList.toggle('text-cream', active);
+          pill.classList.toggle('text-cream/70', !active);
+        });
+      }
+
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.filterSpecies = pill.dataset.filter;
+          updateFilterButtons();
+          renderCatalog();
+        });
+      });
+
+      document.getElementById('price-filter-range').addEventListener('input', (e) => {
+        state.maxPrice = Number(e.target.value);
+        document.getElementById('price-filter-label').textContent = formatPHP(state.maxPrice);
+        renderCatalog();
+      });
+
+      // =========================================================================
+      // 8. SLIDE-OVER CART DRAWER & PAYMONGO / COD CHECKOUT
+      // =========================================================================
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartBackdrop = document.getElementById('cart-backdrop');
+
+      function openCart() {
+        cartBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+        cartBackdrop.classList.add('opacity-100', 'pointer-events-auto');
+        cartDrawer.classList.remove('translate-x-full');
+      }
+
+      function closeCart() {
+        cartBackdrop.classList.add('opacity-0', 'pointer-events-none');
+        cartBackdrop.classList.remove('opacity-100', 'pointer-events-auto');
+        cartDrawer.classList.add('translate-x-full');
+      }
+
+      document.getElementById('cart-open-btn').addEventListener('click', openCart);
+      document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+      cartBackdrop.addEventListener('click', closeCart);
+
+      function addToCart(product) {
+        const existing = state.cart.find((item) => item.id === product.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({ ...product, qty: 1 });
+        }
+        renderCart();
+        showToast(`Added ${product.name} to Cart`);
+      }
+
+      function updateCartQty(id, delta) {
+        const idx = state.cart.findIndex((item) => item.id === id);
+        if (idx === -1) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) {
+          state.cart.splice(idx, 1);
+        }
+        renderCart();
+      }
+
+      function renderCart() {
+        const containerEl = document.getElementById('cart-items-container');
+        const badgeEl = document.getElementById('cart-badge');
+        const subtotalEl = document.getElementById('cart-subtotal');
+
+        const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        badgeEl.textContent = totalItems;
+        subtotalEl.textContent = formatPHP(subtotal);
+
+        if (state.cart.length === 0) {
+          containerEl.innerHTML = `
+            <div class="py-10 text-center border border-dashed border-cream/15 rounded-2xl">
+              <p class="font-serif text-xl text-cream/75">Your FurniCart is empty.</p>
+              <p class="text-xs text-cream/45 mt-1">Select a hardwood piece from the catalog.</p>
+            </div>
+          `;
+          return;
+        }
+
+        containerEl.innerHTML = state.cart.map((item) => {
+          const wood = WOOD_SPECIES[item.species];
+          return `
+            <div class="p-3.5 rounded-2xl bg-obsidian/80 border border-cream/10 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full shrink-0" style="background:${wood.hex};"></span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-cream/55">${item.species}</span>
+                </div>
+                <h4 class="font-serif text-lg text-cream truncate mt-0.5">${item.name}</h4>
+                <span class="font-mono text-xs text-ember">${formatPHP(item.price * item.qty)}</span>
+              </div>
+
+              <div class="flex items-center gap-1.5 bg-charcoal rounded-full px-2 py-1 border border-cream/10 shrink-0">
+                <button type="button" data-qty-id="${item.id}" data-delta="-1" class="qty-btn w-6 h-6 rounded-full hover:bg-cream/10 text-cream text-xs flex items-center justify-center">−</button>
+                <span class="font-mono text-xs text-cream w-4 text-center">${item.qty}</span>
+                <button type="button" data-qty-id="${item.id}" data-delta="1" class="qty-btn w-6 h-6 rounded-full hover:bg-cream/10 text-cream text-xs flex items-center justify-center">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.qty-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            updateCartQty(btn.dataset.qtyId, Number(btn.dataset.delta));
+          });
+        });
+      }
+
+      // PayMongo vs White-Glove COD Toggle
+      document.querySelectorAll('.pay-method-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.paymentMethod = btn.dataset.pay;
+          document.querySelectorAll('.pay-method-btn').forEach((b) => {
+            const active = b.dataset.pay === state.paymentMethod;
+            b.classList.toggle('border-ember', active);
+            b.classList.toggle('bg-ember/15', active);
+            b.classList.toggle('border-cream/10', !active);
+            b.classList.toggle('bg-obsidian/60', !active);
+          });
+          document.getElementById('checkout-gateway-label').textContent =
+            state.paymentMethod === 'paymongo' ? 'PayMongo Instant' : 'White-Glove COD';
+        });
+      });
+
+      document.getElementById('checkout-btn').addEventListener('click', () => {
+        if (state.cart.length === 0) return;
+        document.getElementById('checkout-confirmation').classList.remove('hidden');
+        showToast(`Order queued via ${state.paymentMethod === 'paymongo' ? 'PayMongo' : 'White-Glove COD'}`);
+      });
+
+      // =========================================================================
+      // 9. SCROLL REVEAL & INITIAL BOOT
+      // =========================================================================
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-up').forEach((el) => revealObserver.observe(el));
+
+      tryAutoDetectLocalFrames();
+      renderCatalog();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>

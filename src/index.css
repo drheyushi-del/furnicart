@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Bespoke Mahogany Stamp & Warm Parchment Atelier Palette */
+  --color-parchment: #F7F3EA;
+  --color-parchment-light: #FBF8F1;
+  --color-parchment-surface: #EFE7D8;
+  --color-parchment-dark: #E4D9C6;
+  --color-espresso: #241714;
+  --color-muted: #6E554B;
+  --color-mahogany: #4F2117;
+  --color-mahogany-hover: #3B170F;
+  --color-mahogany-soft: #EFE3DC;
+  --color-chestnut: #8F5E51;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-parchment);
+    color: var(--color-espresso);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-parchment);
+    color: var(--color-espresso);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display, .font-serif {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Architectural Drafting Grid Backdrop echoing the woodcut seal's grid parchment */
+.atelier-draft-grid {
+  background-image:
+    linear-gradient(to right, rgba(79, 33, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 33, 23, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Bespoke Parchment & Mahogany Architectural Surfaces (zero backdrop-blur over WebGL) */
+.atelier-nav {
+  background: rgba(251, 248, 241, 0.96);
+  border: 1px solid rgba(79, 33, 23, 0.14);
+  box-shadow: 0 18px 44px rgba(36, 23, 20, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.atelier-hud {
+  background: rgba(251, 248, 241, 0.95);
+  border: 1px solid rgba(79, 33, 23, 0.15);
+  box-shadow: 0 22px 52px rgba(36, 23, 20, 0.11);
+}
+
+.atelier-card {
+  background: linear-gradient(160deg, rgba(251, 248, 241, 0.98) 0%, rgba(239, 231, 216, 0.96) 100%);
+  border: 1px solid rgba(36, 23, 20, 0.13);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+.atelier-card:hover {
+  border-color: #4F2117;
+  box-shadow: 0 24px 55px -12px rgba(36, 23, 20, 0.16), 0 0 28px rgba(79, 33, 23, 0.10);
+}
+
+/* Custom accessible range input styling for Parchment / Espresso / Mahogany */
+input[type="range"].furni-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].furni-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(36, 23, 20, 0.16);
+}
+
+input[type="range"].furni-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #4F2117;
+  border: 2px solid #F7F3EA;
+  box-shadow: 0 1px 4px rgba(36, 23, 20, 0.28);
+  margin-top: -6.5px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].furni-range::-webkit-slider-thumb:hover {
+  background: #3B170F;
+  transform: scale(1.12);
+}
+
+input[type="range"].furni-range::-moz-range-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(36, 23, 20, 0.16);
+}
+
+input[type="range"].furni-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #4F2117;
+  border: 2px solid #F7F3EA;
+  box-shadow: 0 1px 4px rgba(36, 23, 20, 0.28);
+}
+
+/* Smooth GPU-composited scroll reveals & micro-transitions */
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+@keyframes atelierStageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.atelier-stage-enter {
+  animation: atelierStageEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes atelierDrawerEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.atelier-drawer-enter {
+  animation: atelierDrawerEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
